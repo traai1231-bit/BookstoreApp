@@ -1,0 +1,22 @@
+@model CheckoutViewModel
+@{ ViewData["Title"] = "Checkout"; }
+<h1 class="h3">Checkout</h1>
+<div class="row g-4">
+  <div class="col-md-7">
+    <form asp-action="Checkout" method="post" class="card card-body">
+      <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+      <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+      <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+      <div><button class="btn btn-primary">Place order</button> <a asp-action="Cart" class="btn btn-light">Back to cart</a></div>
+    </form>
+  </div>
+  <div class="col-md-5">
+    <div class="card card-body">
+      <h2 class="h6">Order summary</h2>
+      <table class="table table-sm">
+        @foreach (var l in Model.Lines) { <tr><td>@l.Book.Title × @l.Quantity</td><td class="text-end">@l.Subtotal.ToString("C")</td></tr> }
+      </table>
+      <div class="d-flex justify-content-between"><span>Total</span><span class="total">@Model.Total.ToString("C")</span></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+@model Book
+@{ ViewData["Title"] = "Delete book"; }
+<h1 class="h3">Delete this book?</h1>
+<p>You are about to delete <strong>@Model.Title</strong> by @Model.Author. This can't be undone.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button class="btn btn-danger">Delete book</button>
+  <a asp-action="Index" class="btn btn-light">Cancel</a>
+</form>

@@ -1,0 +1,41 @@
+@model OrderFormViewModel
+<form asp-action="@(Model.Id == null ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" class="card card-body" style="max-width:820px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Customer *</label>
+            <div class="input-group">
+                <select id="customerSelect" name="customerId" class="form-select" asp-items="Model.Customers"><option value="0">Select a customer</option></select>
+                @if (Model.Id == null)
+                {
+                    <button type="button" id="toggleNewCust" class="btn btn-outline-secondary">New customer</button>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Date *</label>
+            <input type="date" name="orderDate" class="form-control" value="@Model.OrderDate.ToString("yyyy-MM-dd")" />
+        </div>
+    </div>
+    @if (Model.Id == null)
+    {
+        <div id="newCustPanel" class="row g-3 mt-1 mx-0 p-3 border rounded bg-body-tertiary @(Model.ShowNewCustomer ? "" : "d-none")">
+            <div class="col-12 fw-semibold">New customer</div>
+            <div class="col-md-6"><label class="form-label">Full name *</label><input name="newCustomerName" value="@Model.NewCustomerName" class="form-control" maxlength="80" /></div>
+            <div class="col-md-6"><label class="form-label">Email *</label><input type="email" name="newCustomerEmail" value="@Model.NewCustomerEmail" class="form-control" maxlength="120" /></div>
+        </div>
+    }
+    <h2 class="h6 mt-4">Books</h2>
+    <div id="lines">
+        @for (var i = 0; i < Model.Lines.Count; i++)
+        {
+            <partial name="_OrderLine" model="new OrderLineRow(i, Model.Lines[i], Model.Books)" />
+        }
+    </div>
+    <template id="lineTpl"><partial name="_OrderLine" model="new OrderLineRow(0, new OrderLine { Quantity = 1 }, Model.Books)" /></template>
+    <div class="mb-3"><button type="button" id="addLine" class="btn btn-outline-secondary btn-sm">Add book</button></div>
+    <div>
+        <button class="btn btn-primary">@(Model.Id == null ? "Place order" : "Save order")</button>
+        <a asp-action="Index" class="btn btn-light">Cancel</a>
+    </div>
+</form>

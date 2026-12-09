@@ -1,0 +1,11 @@
+@model Order
+@{ ViewData["Title"] = "Thank you"; }
+<div class="card card-body text-center mx-auto" style="max-width:600px">
+  <h1 class="h3">Thank you for your order!</h1>
+  <p>Order <strong>#@Model.Id</strong> for @Model.Customer?.Name has been placed. Total: <strong>@Model.TotalAmount.ToString("C")</strong>.</p>
+  <ul class="list-unstyled">@foreach (var d in Model.Details) { <li>@d.Book?.Title × @d.Quantity</li> }</ul>
+  <div>
+    <a asp-action="Index" class="btn btn-primary">Continue shopping</a>
+    <a asp-action="MyOrders" asp-route-q="@Model.Customer?.Email" class="btn btn-outline-secondary">View my orders</a>
+  </div>
+</div>

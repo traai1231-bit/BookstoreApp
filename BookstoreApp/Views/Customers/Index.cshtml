@@ -1,0 +1,26 @@
+@model List<Customer>
+@{ ViewData["Title"] = "Customers"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Customers</h1>
+  <a class="btn btn-primary" asp-action="Create">Add customer</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-6"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by name or email" /></div>
+  <div class="col-md-2"><button class="btn btn-outline-secondary w-100">Search</button></div>
+</form>
+<table class="table table-hover align-middle">
+  <thead><tr><th>Name</th><th>Email</th><th>Orders</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var c in Model)
+  {
+    <tr>
+      <td>@c.Name</td><td>@c.Email</td><td>@c.Orders.Count</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@c.Id">View</a>
+        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

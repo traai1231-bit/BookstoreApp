@@ -1,0 +1,6 @@
+@model Book
+@{ ViewData["Title"] = "Add book"; }
+<h1 class="h3">Add book</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card card-body" style="max-width:640px">
+  <partial name="_Form" model="Model" />
+</form>

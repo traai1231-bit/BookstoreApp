@@ -1,0 +1,26 @@
+<script>
+    const box = document.getElementById('lines'), tpl = document.getElementById('lineTpl');
+    function reindex() {
+        box.querySelectorAll('.line').forEach((row, i) =>
+            row.querySelectorAll('[name]').forEach(el => el.name = el.name.replace(/lines\[\d+\]/, 'lines[' + i + ']')));
+    }
+    document.getElementById('addLine').addEventListener('click', () => { box.appendChild(tpl.content.cloneNode(true)); reindex(); });
+    box.addEventListener('click', e => {
+        if (e.target.classList.contains('remove')) { e.target.closest('.line').remove(); reindex(); }
+    });
+    // "New customer" panel (Create page only)
+    const tog = document.getElementById('toggleNewCust'), panel = document.getElementById('newCustPanel'), sel = document.getElementById('customerSelect');
+    if (tog && panel) {
+        function syncCust() {
+            const open = !panel.classList.contains('d-none');
+            sel.disabled = open;                       // a disabled field is not posted, so the typed customer is used
+            tog.textContent = open ? 'Choose existing' : 'New customer';
+        }
+        tog.addEventListener('click', () => {
+            const open = panel.classList.toggle('d-none') === false;
+            if (!open) panel.querySelectorAll('input').forEach(i => i.value = '');
+            syncCust();
+        });
+        syncCust();
+    }
+</script>

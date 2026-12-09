@@ -1,0 +1,31 @@
+﻿@model List<AppUser>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Staff users</h1>
+    <div><a class="btn btn-outline-secondary" asp-action="Log">Login history</a> <a class="btn btn-primary" asp-action="Create">Add user</a></div>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Status</th><th>Created</th><th>Last login</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                var last = u.LoginLogs.Any() ? u.LoginLogs.Max(l => l.LoginAt).ToString("yyyy-MM-dd HH:mm") : "never";
+                <tr>
+                    <td>@u.Username</td>
+                    <td>@u.FullName</td>
+                    <td><span class="badge text-bg-@(u.Role == "Admin" ? "primary" : "secondary")">@u.Role</span></td>
+                    <td><span class="badge text-bg-@(u.IsActive ? "success" : "danger")">@(u.IsActive ? "Active" : "Disabled")</span></td>
+                    <td>@u.CreatedAt.ToString("yyyy-MM-dd")</td>
+                    <td>@last</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="ResetPassword" asp-route-id="@u.Id">Reset password</a>
+                        <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post" class="d-inline"><button class="btn btn-sm btn-outline-@(u.IsActive ? "danger" : "success")">@(u.IsActive ? "Disable" : "Enable")</button></form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

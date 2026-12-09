@@ -1,0 +1,27 @@
+@model Book
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Author" class="form-label"></label><input asp-for="Author" class="form-control" /><span asp-validation-for="Author" class="text-danger"></span></div>
+<div class="mb-3">
+  <label asp-for="CategoryId" class="form-label"></label>
+  <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories"><option value="0">Select a category</option></select>
+  <span asp-validation-for="CategoryId" class="text-danger"></span>
+</div>
+<div class="row">
+  <div class="col mb-3"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+  <div class="col mb-3"><label asp-for="Stock" class="form-label"></label><input asp-for="Stock" class="form-control" /><span asp-validation-for="Stock" class="text-danger"></span></div>
+</div>
+<div class="mb-3">
+  <label class="form-label">Cover image</label>
+  @if (Model.ImagePath != null)
+  {
+    <div class="mb-2"><img src="@Model.ImagePath" class="book-thumb" alt="" />
+      <div class="form-check d-inline-block ms-2"><input class="form-check-input" type="checkbox" name="removeImage" value="true" id="ri" /><label class="form-check-label" for="ri">Remove image</label></div></div>
+  }
+  <input type="file" name="image" accept="image/*" class="form-control" />
+  <span class="text-danger">@Html.ValidationMessage("image")</span>
+</div>
+<div class="form-check mb-3"><input asp-for="IsHidden" class="form-check-input" /><label asp-for="IsHidden" class="form-check-label"></label></div>
+<button class="btn btn-primary">Save book</button>
+<a class="btn btn-light" asp-action="Index">Cancel</a>

@@ -1,0 +1,4 @@
+@model Category
+@{ ViewData["Title"] = "Add category"; }
+<h1 class="h3">Add category</h1>
+<form asp-action="Create" method="post" class="card card-body" style="max-width:520px"><partial name="_Form" model="Model" /></form>

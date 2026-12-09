@@ -1,0 +1,99 @@
+@model MyOrdersViewModel
+@{
+    ViewData["Title"] = "My orders";
+}
+<h1 class="h3">My orders</h1>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input name="q" value="@Model.Query" class="form-control" placeholder="Your email or order number" /></div>
+    <div class="col-md-2"><input type="date" name="from" value="@(Model.From?.ToString("yyyy-MM-dd"))" class="form-control" title="From date" /></div>
+    <div class="col-md-2"><input type="date" name="to" value="@(Model.To?.ToString("yyyy-MM-dd"))" class="form-control" title="To date" /></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary flex-fill">View my orders</button><a asp-action="MyOrders" class="btn btn-light">Clear</a></div>
+</form>
+@if (Model.Message != null)
+{
+    <div class="alert alert-warning">@Model.Message</div>
+}
+else if (Model.CustomerName == null)
+{
+
+    <div class="alert alert-secondary">Enter the email you used at checkout, or an order number, to see what you bought.</div>
+}
+else
+{
+    <h2 class="h5">Hello, @Model.CustomerName — @Model.Orders.Count order(s)</h2>
+    @if (!Model.Orders.Any())
+    {
+        <div class="alert alert-secondary">No orders in this date range.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var o in Model.Orders)
+                    {
+                        var open = Model.OpenOrderId == o.Id;
+                        var badge = o.Status == "Paid" ? "success" : o.Status == "Cancelled" ? "secondary" : "warning";
+                        var pay = o.Payments.OrderByDescending(p => p.PaidOn).FirstOrDefault();
+                        <tr>
+                            <td>#@o.Id</td>
+                            <td>@o.OrderDate.ToString("yyyy-MM-dd")</td>
+                            <td>@o.Details.Sum(d => d.Quantity)</td>
+                            <td>@o.TotalAmount.ToString("C")</td>
+                            <td><span class="badge text-bg-@badge">@o.Status</span></td>
+                            <td class="text-end text-nowrap">
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#o@(o.Id)">View books</button>
+                                @if (o.Status == "Pending")
+                                {
+                                    <button class="btn btn-sm btn-success" data-bs-toggle="collapse" data-bs-target="#o@(o.Id)">Pay now</button>
+                                    <form asp-action="Cancel" method="post" class="d-inline" onsubmit="return confirm('Cancel order #@o.Id? Its books will go back into stock.');">
+                                        <input type="hidden" name="orderId" value="@o.Id" />
+                                        <input type="hidden" name="email" value="@Model.CustomerEmail" />
+                                        <button class="btn btn-sm btn-outline-danger">Cancel order</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                        <tr class="collapse @(open ? "show" : "")" id="o@(o.Id)">
+                            <td colspan="6" class="bg-body-tertiary">
+                                <table class="table table-sm mb-2">
+                                    <thead><tr><th>Book</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+                                    <tbody>@foreach (var d in o.Details) {
+                                        <tr><td>@d.Book?.Title</td><td>@d.Quantity</td><td>@d.UnitPrice.ToString("C")</td><td>@d.Subtotal.ToString("C")</td></tr>
+                                    }
+                                </tbody>
+                            </table>
+                            @if (pay != null)
+                            {
+                                <div class="text-success">Paid @pay.Amount.ToString("C") by @pay.Method on @pay.PaidOn.ToString("yyyy-MM-dd HH:mm").</div>
+                            }
+                            else if (o.Status == "Pending")
+                            {
+                                <form asp-action="Pay" method="post" class="row g-2 align-items-center">
+                                    <input type="hidden" name="orderId" value="@o.Id" />
+                                    <input type="hidden" name="email" value="@Model.CustomerEmail" />
+                                    <div class="col-auto"><label class="col-form-label">Payment method</label></div>
+                                    <div class="col-auto">
+                                        <select name="method" class="form-select form-select-sm">
+                                            <option value="Card">Card</option>
+                                            <option value="Bank transfer">Bank transfer</option>
+                                            <option value="Mobile wallet">Mobile wallet</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-auto"><button class="btn btn-success btn-sm">Pay @o.TotalAmount.ToString("C")</button></div>
+                                    <div class="col-12 small text-body-secondary">Demo only: no real payment is taken.</div>
+                                </form>
+                            }
+                            else if (o.Status == "Cancelled")
+                            {
+                                <div class="text-body-secondary">This order was cancelled.</div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+}

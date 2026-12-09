@@ -1,0 +1,14 @@
+@model OrderLineRow
+<div class="row g-2 mb-2 line">
+  <div class="col-8">
+    <select name="lines[@Model.Index].BookId" class="form-select">
+      <option value="0">Choose a book</option>
+      @foreach (var b in Model.Books)
+      {
+        <option value="@b.Id" selected="@(b.Id == Model.Line.BookId)">@b.Title – @b.Price.ToString("C") (@b.Stock in stock)</option>
+      }
+    </select>
+  </div>
+  <div class="col-3"><input type="number" min="1" name="lines[@Model.Index].Quantity" value="@Model.Line.Quantity" class="form-control" /></div>
+  <div class="col-1"><button type="button" class="btn btn-outline-danger remove" title="Remove">×</button></div>
+</div>

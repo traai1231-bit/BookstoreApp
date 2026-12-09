@@ -1,0 +1,9 @@
+@model Order
+@{ ViewData["Title"] = "Delete order"; }
+<h1 class="h3">Delete order #@Model.Id?</h1>
+<p>This removes the order for <strong>@Model.Customer?.Name</strong> (@Model.TotalAmount.ToString("C")) and returns its books to stock.</p>
+<ul>@foreach (var d in Model.Details) { <li>@d.Book?.Title × @d.Quantity</li> }</ul>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button class="btn btn-danger">Delete order</button>
+  <a asp-action="Index" class="btn btn-light">Cancel</a>
+</form>

@@ -1,0 +1,8 @@
+@model Customer
+@{ ViewData["Title"] = "Delete customer"; }
+<h1 class="h3">Delete this customer?</h1>
+<p>You are about to delete <strong>@Model.Name</strong> (@Model.Email).@if (Model.Orders.Any()) { <span class="text-danger"> This customer has @Model.Orders.Count order(s), so it can't be deleted.</span> }</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+  <button class="btn btn-danger" disabled="@Model.Orders.Any()">Delete customer</button>
+  <a asp-action="Index" class="btn btn-light">Cancel</a>
+</form>

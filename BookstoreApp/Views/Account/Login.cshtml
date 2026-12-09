@@ -1,0 +1,15 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Staff log in";
+}
+<div class="card card-body mx-auto" style="max-width:420px">
+    <h1 class="h4 mb-3">Staff log in</h1>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div class="mb-3"><label asp-for="Username" class="form-label"></label><input asp-for="Username" class="form-control" autofocus autocomplete="username" /><span asp-validation-for="Username" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="text-danger"></span></div>
+        <button class="btn btn-primary w-100">Log in</button>
+    </form>
+    <a asp-controller="Store" asp-action="Index" class="btn btn-link mt-2">Back to the store</a>
+</div>

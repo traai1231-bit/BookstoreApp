@@ -1,0 +1,4 @@
+@model Customer
+@{ ViewData["Title"] = "Edit customer"; }
+<h1 class="h3">Edit customer</h1>
+<form asp-action="Edit" method="post" class="card card-body" style="max-width:520px"><partial name="_Form" model="Model" /></form>

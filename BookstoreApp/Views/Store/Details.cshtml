@@ -1,0 +1,21 @@
+@model Book
+@{ ViewData["Title"] = Model.Title; }
+<div class="row g-4">
+  <div class="col-md-4">
+    @if (Model.ImagePath != null) { <img src="@Model.ImagePath" class="img-fluid rounded" alt="" /> }
+    else { <div class="book-cover xl" style="background:@Ui.Cover(Model.Id)">@Model.Title</div> }
+  </div>
+  <div class="col-md-8">
+    <span class="badge text-bg-secondary">@Model.Category?.Name</span>
+    <h1 class="h2 mt-2">@Model.Title</h1>
+    <p class="text-body-secondary">by @Model.Author</p>
+    <div class="total">@Model.Price.ToString("C")</div>
+    <p>@(Model.Stock == 0 ? "Sold out" : Model.Stock < 5 ? "Only " + Model.Stock + " left" : "In stock")</p>
+    <form asp-action="Add" method="post" class="d-flex gap-2" style="max-width:260px">
+      <input type="hidden" name="bookId" value="@Model.Id" />
+      <input type="number" name="quantity" value="1" min="1" class="form-control" disabled="@(Model.Stock == 0)" />
+      <button class="btn btn-primary text-nowrap" disabled="@(Model.Stock == 0)">Add to cart</button>
+    </form>
+    <a asp-action="Index" class="btn btn-link ps-0 mt-2">Back to store</a>
+  </div>
+</div>

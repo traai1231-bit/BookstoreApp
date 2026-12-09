@@ -1,0 +1,15 @@
+@model Category
+@{ ViewData["Title"] = Model.Name; }
+<h1 class="h3">@Model.Name</h1>
+<p class="text-body-secondary">@Model.Books.Count book(s) in this category</p>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">Edit</a>
+<a asp-action="Index" class="btn btn-light btn-sm">Back to categories</a>
+<table class="table mt-3">
+  <thead><tr><th>Title</th><th>Author</th><th>Price</th><th>Stock</th></tr></thead>
+  <tbody>
+  @foreach (var b in Model.Books.OrderBy(b => b.Title))
+  {
+    <tr><td><a asp-controller="Books" asp-action="Details" asp-route-id="@b.Id">@b.Title</a></td><td>@b.Author</td><td>@b.Price.ToString("C")</td><td>@b.Stock</td></tr>
+  }
+  </tbody>
+</table>

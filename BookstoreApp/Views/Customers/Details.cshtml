@@ -1,0 +1,21 @@
+@model Customer
+@{ ViewData["Title"] = Model.Name; }
+<h1 class="h3">@Model.Name</h1>
+<p class="text-body-secondary">@Model.Email</p>
+<a asp-controller="Orders" asp-action="Create" asp-route-customerId="@Model.Id" class="btn btn-primary btn-sm">New order for this customer</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+<a asp-action="Index" class="btn btn-light btn-sm">Back to customers</a>
+<h2 class="h5 mt-4">Orders (@Model.Orders.Count)</h2>
+@if (!Model.Orders.Any()) { <div class="alert alert-secondary">This customer has no orders yet.</div> }
+else
+{
+<table class="table">
+  <thead><tr><th>Order</th><th>Date</th><th>Channel</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var o in Model.Orders)
+  {
+    <tr><td>#@o.Id</td><td>@o.OrderDate.ToString("yyyy-MM-dd")</td><td>@o.Channel</td><td>@o.TotalAmount.ToString("C")</td><td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">Details</a></td></tr>
+  }
+  </tbody>
+</table>
+}

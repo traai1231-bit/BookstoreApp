@@ -1,0 +1,41 @@
+.app-nav {
+    background: #2b4c7e;
+}
+
+.book-thumb {
+    width: 44px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.book-cover {
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    font-weight: 700;
+    padding: .75rem;
+    border-left: 8px solid rgba(0,0,0,.25);
+    border-radius: 4px;
+}
+
+    .book-cover.sm {
+        width: 44px;
+        height: 58px;
+        font-size: 0;
+        padding: 0;
+    }
+
+    .book-cover.lg {
+        height: 150px;
+    }
+
+    .book-cover.xl {
+        min-height: 320px;
+        font-size: 1.4rem;
+    }
+
+.total {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
