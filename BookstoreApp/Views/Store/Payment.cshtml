@@ -1,85 +1,84 @@
 ﻿@model PaymentViewModel
 @{
-  ViewData["Title"] = "Payment";
-  var o = Model.Order!;
+    ViewData["Title"] = "Payment";
+    var o = Model.Order!;
 }
 <div class="row g-4">
-  <div class="col-lg-7">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <h1 class="h4 mb-0">Payment</h1>
-      <span class="text-success small">🔒 Secure checkout</span>
-    </div>
-    <div class="alert alert-info py-2 small">
-      <strong>Test mode:</strong> no real money is taken. Use the test card <strong>4242 4242 4242 4242</strong>, any future expiry date and any 3 digits. Never enter your real card details.
-    </div>
-
-    <form asp-action="Payment" method="post" id="payForm" novalidate>
-      <input type="hidden" asp-for="OrderId" />
-      <input type="hidden" asp-for="Email" />
-      <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
-
-      <div class="btn-group w-100 mb-3" role="group" aria-label="Payment method">
-        <input type="radio" class="btn-check" name="Method" id="m-card" value="Card" checked="@(Model.Method == "Card")" />
-        <label class="btn btn-outline-primary" for="m-card">💳 Card</label>
-        <input type="radio" class="btn-check" name="Method" id="m-wallet" value="Mobile wallet" checked="@(Model.Method == "Mobile wallet")" />
-        <label class="btn btn-outline-primary" for="m-wallet">📱 Mobile wallet</label>
-        <input type="radio" class="btn-check" name="Method" id="m-bank" value="Bank transfer" checked="@(Model.Method == "Bank transfer")" />
-        <label class="btn btn-outline-primary" for="m-bank">🏦 Bank transfer</label>
-      </div>
-      <span asp-validation-for="Method" class="text-danger"></span>
-
-      <!-- Card -->
-      <div id="p-Card" class="card card-body mb-3">
-        <div class="mb-3"><label asp-for="CardName" class="form-label"></label><input asp-for="CardName" class="form-control" autocomplete="cc-name" /><span asp-validation-for="CardName" class="text-danger"></span></div>
-        <div class="mb-3">
-          <label asp-for="CardNumber" class="form-label"></label>
-          <div class="input-group">
-            <input asp-for="CardNumber" class="form-control" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23" />
-            <span class="input-group-text fw-semibold" id="brand" style="min-width:5.5rem">&nbsp;</span>
-          </div>
-          <span asp-validation-for="CardNumber" class="text-danger"></span>
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h1 class="h4 mb-0">Payment</h1>
+            <span class="text-success small">🔒 Secure checkout</span>
         </div>
-        <div class="row g-3">
-          <div class="col-6"><label asp-for="Expiry" class="form-label"></label><input asp-for="Expiry" class="form-control" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" /><span asp-validation-for="Expiry" class="text-danger"></span></div>
-          <div class="col-6"><label asp-for="Cvv" class="form-label"></label><input asp-for="Cvv" type="password" class="form-control" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" /><span asp-validation-for="Cvv" class="text-danger"></span></div>
+        <div class="alert alert-info py-2 small">
+            <strong>Test mode:</strong> no real money is taken. Use the test card <strong>4242 4242 4242 4242</strong>, any future expiry date and any 3 digits. Never enter your real card details.
         </div>
-      </div>
 
-      <!-- Mobile wallet -->
-      <div id="p-Mobile-wallet" class="card card-body mb-3 d-none">
-        <div class="mb-2"><label asp-for="WalletPhone" class="form-label"></label><input asp-for="WalletPhone" class="form-control" inputmode="tel" placeholder="e.g. 012 345 678" /><span asp-validation-for="WalletPhone" class="text-danger"></span></div>
-        <div class="small text-body-secondary">You will approve the payment in your wallet app.</div>
-      </div>
+        <form asp-action="Payment" method="post" id="payForm" novalidate>
+            <input type="hidden" asp-for="OrderId" />
+            <input type="hidden" asp-for="Email" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
 
-      <!-- Bank transfer -->
-      <div id="p-Bank-transfer" class="card card-body mb-3 d-none">
-        <dl class="row mb-2">
-          <dt class="col-5">Bank</dt><dd class="col-7">Demo Bank</dd>
-          <dt class="col-5">Account name</dt><dd class="col-7">Pageturn Bookstore</dd>
-          <dt class="col-5">Account number</dt><dd class="col-7">000 123 456</dd>
-          <dt class="col-5">Amount</dt><dd class="col-7">@o.TotalAmount.ToString("C")</dd>
-          <dt class="col-5">Reference</dt><dd class="col-7">Order #@o.Id</dd>
-        </dl>
-        <div class="form-check"><input asp-for="TransferDone" class="form-check-input" /><label asp-for="TransferDone" class="form-check-label">I have sent the transfer</label></div>
-        <span asp-validation-for="TransferDone" class="text-danger"></span>
-      </div>
+            <div class="btn-group w-100 mb-3" role="group" aria-label="Payment method">
+                <input type="radio" class="btn-check" name="Method" id="m-card" value="Card" checked="@(Model.Method == "Card")" />
+                <label class="btn btn-outline-primary" for="m-card">💳 Card</label>
+                <input type="radio" class="btn-check" name="Method" id="m-aba" value="ABA" checked="@(Model.Method == "ABA")" />
+                <label class="btn btn-outline-primary" for="m-aba">🏦 ABA</label>
+            </div>
+            <span asp-validation-for="Method" class="text-danger"></span>
 
-      <button type="submit" id="payBtn" class="btn btn-success btn-lg w-100">Pay @o.TotalAmount.ToString("C")</button>
-      <a asp-action="MyOrders" asp-route-q="@Model.Email" class="btn btn-link w-100 mt-1">Back to my orders</a>
-    </form>
-  </div>
+            <!-- Card -->
+            <div id="p-Card" class="card card-body mb-3">
+                <div class="mb-3"><label asp-for="CardName" class="form-label"></label><input asp-for="CardName" class="form-control" autocomplete="cc-name" /><span asp-validation-for="CardName" class="text-danger"></span></div>
+                <div class="mb-3">
+                    <label asp-for="CardNumber" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="CardNumber" class="form-control" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23" />
+                        <span class="input-group-text fw-semibold" id="brand" style="min-width:5.5rem">&nbsp;</span>
+                    </div>
+                    <span asp-validation-for="CardNumber" class="text-danger"></span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6"><label asp-for="Expiry" class="form-label"></label><input asp-for="Expiry" class="form-control" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" /><span asp-validation-for="Expiry" class="text-danger"></span></div>
+                    <div class="col-6"><label asp-for="Cvv" class="form-label"></label><input asp-for="Cvv" type="password" class="form-control" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" /><span asp-validation-for="Cvv" class="text-danger"></span></div>
+                </div>
+            </div>
 
-  <div class="col-lg-5">
-    <div class="card card-body">
-      <h2 class="h6">Order summary · #@o.Id</h2>
-      <table class="table table-sm">
-        @foreach (var d in o.Details) { <tr><td>@d.Book?.Title × @d.Quantity</td><td class="text-end">@d.Subtotal.ToString("C")</td></tr> }
-      </table>
-      <div class="d-flex justify-content-between align-items-center"><span>Total to pay</span><span class="total">@o.TotalAmount.ToString("C")</span></div>
-      <div class="small text-body-secondary mt-2">Customer: @o.Customer?.Name</div>
+            <!-- ABA (QR) -->
+            <div id="p-ABA" class="card card-body mb-3 d-none text-center">
+                <h2 class="h6 mb-3">Scan with ABA Mobile</h2>
+                <div>
+                    <img src="~/images/aba-qr.png" alt="ABA QR code" class="img-fluid bg-white p-2 rounded" style="max-width:260px" />
+                </div>
+                <dl class="row mt-3 mb-2 text-start">
+                    <dt class="col-5">Account name</dt>
+                    <dd class="col-7">Pageturn Bookstore</dd>
+                    <dt class="col-5">Amount</dt>
+                    <dd class="col-7">@o.TotalAmount.ToString("C")</dd>
+                    <dt class="col-5">Reference</dt>
+                    <dd class="col-7">Order #@o.Id</dd>
+                </dl>
+                <div class="form-check text-start"><input asp-for="TransferDone" class="form-check-input" /><label asp-for="TransferDone" class="form-check-label">I have paid with ABA</label></div>
+                <span asp-validation-for="TransferDone" class="text-danger"></span>
+            </div>
+
+            <button type="submit" id="payBtn" class="btn btn-success btn-lg w-100">Pay @o.TotalAmount.ToString("C")</button>
+            <a asp-action="MyOrders" asp-route-q="@Model.Email" class="btn btn-link w-100 mt-1">Back to my orders</a>
+        </form>
     </div>
-  </div>
-</div>
+
+    <div class="col-lg-5">
+        <div class="card card-body">
+            <h2 class="h6">Order summary · #@o.Id</h2>
+            <table class="table table-sm">
+                @foreach (var d in o.Details)
+                {
+                    <tr><td>@d.Book?.Title × @d.Quantity</td><td class="text-end">@d.Subtotal.ToString("C")</td></tr>
+                }
+            </table>
+            <div class="d-flex justify-content-between align-items-center"><span>Total to pay</span><span class="total">@o.TotalAmount.ToString("C")</span></div>
+            <div class="small text-body-secondary mt-2">Customer: @o.Customer?.Name</div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {

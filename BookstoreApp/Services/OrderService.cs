@@ -119,7 +119,7 @@ public class OrderService
     /// <summary>Records a payment for a pending order and marks it Paid. (Test mode: there is no real payment gateway.)</summary>
     public async Task<string?> PayAsync(int orderId, string? method, string? cardLast4 = null)
     {
-        var allowed = new[] { "Card", "Bank transfer", "Mobile wallet" };
+        var allowed = new[] { "Card", "ABA", };
         if (method == null || !allowed.Contains(method)) return "Choose a payment method.";
         var order = await _db.Orders.FirstOrDefaultAsync(o => o.Id == orderId);
         if (order == null) return "Order not found.";

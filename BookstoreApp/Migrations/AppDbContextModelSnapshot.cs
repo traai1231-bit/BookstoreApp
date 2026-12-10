@@ -22,6 +22,48 @@ namespace BookstoreApp.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("BookstoreApp.Models.AppUser", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("BookstoreApp.Models.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -215,6 +257,39 @@ namespace BookstoreApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookstoreApp.Models.LoginLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<DateTime>("LoginAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LogoutAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("LoginLogs");
+                });
+
             modelBuilder.Entity("BookstoreApp.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -234,6 +309,11 @@ namespace BookstoreApp.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<decimal>("TotalAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -242,7 +322,12 @@ namespace BookstoreApp.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", t =>
+                        {
+                            t.HasTrigger("trg_Orders_Log");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
 
                     b.HasData(
                         new
@@ -251,6 +336,7 @@ namespace BookstoreApp.Migrations
                             Channel = "Staff",
                             CustomerId = 1,
                             OrderDate = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Pending",
                             TotalAmount = 43.00m
                         },
                         new
@@ -259,6 +345,7 @@ namespace BookstoreApp.Migrations
                             Channel = "Online",
                             CustomerId = 2,
                             OrderDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Pending",
                             TotalAmount = 34.50m
                         });
                 });
@@ -319,6 +406,44 @@ namespace BookstoreApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BookstoreApp.Models.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("CardLast4")
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PaidOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("Payments");
+                });
+
             modelBuilder.Entity("BookstoreApp.Models.Book", b =>
                 {
                     b.HasOne("BookstoreApp.Models.Category", "Category")
@@ -328,6 +453,17 @@ namespace BookstoreApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("BookstoreApp.Models.LoginLog", b =>
+                {
+                    b.HasOne("BookstoreApp.Models.AppUser", "User")
+                        .WithMany("LoginLogs")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("BookstoreApp.Models.Order", b =>
@@ -360,6 +496,22 @@ namespace BookstoreApp.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("BookstoreApp.Models.Payment", b =>
+                {
+                    b.HasOne("BookstoreApp.Models.Order", "Order")
+                        .WithMany("Payments")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("BookstoreApp.Models.AppUser", b =>
+                {
+                    b.Navigation("LoginLogs");
+                });
+
             modelBuilder.Entity("BookstoreApp.Models.Book", b =>
                 {
                     b.Navigation("OrderDetails");
@@ -378,6 +530,8 @@ namespace BookstoreApp.Migrations
             modelBuilder.Entity("BookstoreApp.Models.Order", b =>
                 {
                     b.Navigation("Details");
+
+                    b.Navigation("Payments");
                 });
 #pragma warning restore 612, 618
         }

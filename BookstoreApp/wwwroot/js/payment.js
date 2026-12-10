@@ -3,8 +3,9 @@ var btn = document.getElementById('payBtn');
 
 function showPanel() {
     var m = document.querySelector('input[name=Method]:checked').value;
-    ['Card', 'Mobile wallet', 'Bank transfer'].forEach(function (k) {
-        document.getElementById('p-' + k.replace(' ', '-')).classList.toggle('d-none', k !== m);
+    ['Card', 'ABA'].forEach(function (k) {
+        var panel = document.getElementById('p-' + k.replace(' ', '-'));
+        if (panel) panel.classList.toggle('d-none', k !== m);
     });
 }
 document.querySelectorAll('input[name=Method]').forEach(function (r) { r.addEventListener('change', showPanel); });

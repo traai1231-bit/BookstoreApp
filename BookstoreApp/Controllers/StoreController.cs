@@ -220,12 +220,7 @@ public class StoreController : Controller
 
             if (number.Length >= 4) last4 = number[^4..];   // only the last 4 digits are kept; number and CVV are never stored
         }
-        else if (vm.Method == "Mobile wallet")
-        {
-            var phone = new string((vm.WalletPhone ?? "").Where(char.IsDigit).ToArray());
-            if (phone.Length < 8 || phone.Length > 12) ModelState.AddModelError(nameof(vm.WalletPhone), "Enter the phone number of your wallet account.");
-        }
-        else if (vm.Method == "Bank transfer")
+        else if (vm.Method == "ABA")
         {
             if (!vm.TransferDone) ModelState.AddModelError(nameof(vm.TransferDone), "Tick the box after you have sent the transfer.");
         }
