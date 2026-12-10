@@ -39,7 +39,10 @@
             </div>
             <div class="mt-3 d-flex justify-content-between">
                 @* <span>© @DateTime.Now.Year Pageturn · Group 5</span> *@
-                <a asp-controller="Books" asp-action="Index" class="link-secondary">Staff area</a>
+                @if (Config["SiteMode"] != "Store")
+                {
+                    <a asp-controller="Books" asp-action="Index" class="link-secondary">Staff area</a>
+                }
             </div>
         </div>
     </footer>

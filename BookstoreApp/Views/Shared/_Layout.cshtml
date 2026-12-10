@@ -26,8 +26,7 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Log">Login history</a></li>
                     }
                 </ul>
-                <a class="btn btn-outline-light btn-sm me-2" asp-controller="Store" asp-action="Index" target="_blank">Buyer store ↗</a>
-                @if (User.Identity?.IsAuthenticated == true)
+                <a class="btn btn-outline-light btn-sm me-2" href="@(Config["StoreUrl"] ?? "/")" target="_blank">Buyer store ↗</a>      @if (User.Identity?.IsAuthenticated == true)
                 {
                     <span class="navbar-text text-white me-2">@User.Identity.Name</span>
                     <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline"><button class="btn btn-light btn-sm me-2" type="submit">Log out</button></form>

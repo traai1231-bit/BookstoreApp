@@ -11,5 +11,5 @@
         <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="text-danger"></span></div>
         <button class="btn btn-primary w-100">Log in</button>
     </form>
-    <a asp-controller="Store" asp-action="Index" class="btn btn-link mt-2">Back to the store</a>
+    <a href="@(Config["StoreUrl"] ?? "/")" class="btn btn-link mt-2">Back to the store</a>
 </div>

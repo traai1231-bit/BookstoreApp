@@ -51,6 +51,28 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+// Two websites from one project: "Store" = buyers, "Staff" = staff, empty = both.
+var siteMode = app.Configuration["SiteMode"];
+app.Use(async (context, next) =>
+{
+    var controller = context.Request.RouteValues["controller"]?.ToString();
+    var isStorePage = string.Equals(controller, "Store", StringComparison.OrdinalIgnoreCase);
+    var isErrorPage = string.Equals(context.Request.RouteValues["action"]?.ToString(), "Error", StringComparison.OrdinalIgnoreCase);
+
+    // Buyer website: staff pages do not exist here.
+    if (siteMode == "Store" && controller != null && !isStorePage)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    // Staff website: buyer pages send you to the staff area.
+    if (siteMode == "Staff" && isStorePage && !isErrorPage)
+    {
+        context.Response.Redirect("/Books");
+        return;
+    }
+    await next();
+});
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
