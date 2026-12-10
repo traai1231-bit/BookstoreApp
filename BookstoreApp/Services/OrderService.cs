@@ -116,8 +116,8 @@ public class OrderService
         return null;
     }
 
-    /// <summary>Records a payment for a pending order and marks it Paid. (Demo only: no real payment gateway.)</summary>
-    public async Task<string?> PayAsync(int orderId, string? method)
+    /// <summary>Records a payment for a pending order and marks it Paid. (Test mode: there is no real payment gateway.)</summary>
+    public async Task<string?> PayAsync(int orderId, string? method, string? cardLast4 = null)
     {
         var allowed = new[] { "Card", "Bank transfer", "Mobile wallet" };
         if (method == null || !allowed.Contains(method)) return "Choose a payment method.";
@@ -126,7 +126,16 @@ public class OrderService
         if (order.Status == "Cancelled") return "A cancelled order can't be paid.";
         if (order.Status == "Paid") return "This order is already paid.";
 
-        _db.Payments.Add(new Payment { OrderId = orderId, Amount = order.TotalAmount, Method = method, PaidOn = DateTime.Now });
+        var paidOn = DateTime.Now;
+        _db.Payments.Add(new Payment
+        {
+            OrderId = orderId,
+            Amount = order.TotalAmount,
+            Method = method,
+            PaidOn = paidOn,
+            CardLast4 = cardLast4,
+            Reference = $"PT-{paidOn:yyMMdd}-{orderId:D5}-{Random.Shared.Next(1000, 9999)}"
+        });
         order.Status = "Paid";
         await _db.SaveChangesAsync();
         return null;

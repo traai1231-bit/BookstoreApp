@@ -46,12 +46,16 @@ else
                                 <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#o@(o.Id)">View books</button>
                                 @if (o.Status == "Pending")
                                 {
-                                    <button class="btn btn-sm btn-success" data-bs-toggle="collapse" data-bs-target="#o@(o.Id)">Pay now</button>
+                                    <a class="btn btn-sm btn-success" asp-action="Payment" asp-route-orderId="@o.Id" asp-route-email="@Model.CustomerEmail">Pay now</a>
                                     <form asp-action="Cancel" method="post" class="d-inline" onsubmit="return confirm('Cancel order #@o.Id? Its books will go back into stock.');">
                                         <input type="hidden" name="orderId" value="@o.Id" />
                                         <input type="hidden" name="email" value="@Model.CustomerEmail" />
                                         <button class="btn btn-sm btn-outline-danger">Cancel order</button>
                                     </form>
+                                }
+                                else if (o.Status == "Paid" && pay != null)
+                                {
+                                    <a class="btn btn-sm btn-outline-success" asp-action="Receipt" asp-route-orderId="@o.Id" asp-route-email="@Model.CustomerEmail">Receipt</a>
                                 }
                             </td>
                         </tr>
@@ -66,24 +70,7 @@ else
                             </table>
                             @if (pay != null)
                             {
-                                <div class="text-success">Paid @pay.Amount.ToString("C") by @pay.Method on @pay.PaidOn.ToString("yyyy-MM-dd HH:mm").</div>
-                            }
-                            else if (o.Status == "Pending")
-                            {
-                                <form asp-action="Pay" method="post" class="row g-2 align-items-center">
-                                    <input type="hidden" name="orderId" value="@o.Id" />
-                                    <input type="hidden" name="email" value="@Model.CustomerEmail" />
-                                    <div class="col-auto"><label class="col-form-label">Payment method</label></div>
-                                    <div class="col-auto">
-                                        <select name="method" class="form-select form-select-sm">
-                                            <option value="Card">Card</option>
-                                            <option value="Bank transfer">Bank transfer</option>
-                                            <option value="Mobile wallet">Mobile wallet</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-auto"><button class="btn btn-success btn-sm">Pay @o.TotalAmount.ToString("C")</button></div>
-                                    <div class="col-12 small text-body-secondary">Demo only: no real payment is taken.</div>
-                                </form>
+                                <div class="text-success">Paid @pay.Amount.ToString("C") by @pay.Method@(string.IsNullOrEmpty(pay.CardLast4) ? "" : " •••• " + pay.CardLast4) on @pay.PaidOn.ToString("yyyy-MM-dd HH:mm"). Receipt @pay.Reference</div>
                             }
                             else if (o.Status == "Cancelled")
                             {

@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using BookstoreApp.Models;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BookstoreApp.ViewModels;
@@ -62,4 +64,31 @@ public class MyOrdersViewModel
     public int? OpenOrderId { get; set; }
     public string? Message { get; set; }
     public List<Order> Orders { get; set; } = new();
+}
+
+public class PaymentViewModel
+{
+    public int OrderId { get; set; }
+    public string Email { get; set; } = string.Empty;
+    public string Method { get; set; } = "Card";            // Card, Mobile wallet, Bank transfer
+
+    [Display(Name = "Name on card")]
+    public string? CardName { get; set; }
+
+    [Display(Name = "Card number")]
+    public string? CardNumber { get; set; }
+
+    [Display(Name = "Expiry (MM/YY)")]
+    public string? Expiry { get; set; }
+
+    [Display(Name = "Security code (CVV)")]
+    public string? Cvv { get; set; }
+
+    [Display(Name = "Wallet phone number")]
+    public string? WalletPhone { get; set; }
+
+    public bool TransferDone { get; set; }
+
+    [BindNever, ValidateNever]
+    public Order? Order { get; set; }
 }

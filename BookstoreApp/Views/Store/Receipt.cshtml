@@ -1,0 +1,52 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "Receipt";
+    var pay = Model.Payments.OrderByDescending(p => p.PaidOn).First();
+}
+<style>
+    @@media print {
+        nav, footer, .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: #fff !important;
+        }
+    }</style>
+    <div class="card mx-auto" style="max-width:640px">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <div class="display-4 text-success">✔</div>
+                <h1 class="h4">Payment successful</h1>
+                <p class="text-body-secondary mb-0">Thank you, @Model.Customer?.Name. Your order #@Model.Id is paid.</p>
+            </div>
+            <dl class="row">
+                <dt class="col-5">Receipt number</dt>
+                <dd class="col-7">@pay.Reference</dd>
+                <dt class="col-5">Date</dt>
+                <dd class="col-7">@pay.PaidOn.ToString("yyyy-MM-dd HH:mm")</dd>
+                <dt class="col-5">Payment method</dt>
+                <dd class="col-7">@pay.Method@if (!string.IsNullOrEmpty(pay.CardLast4)) {
+                    <text> •••• @pay.CardLast4</text>
+                }
+            </dd>
+            <dt class="col-5">Status</dt>
+            <dd class="col-7"><span class="badge text-bg-success">Paid</span></dd>
+        </dl>
+        <table class="table table-sm">
+            <thead><tr><th>Book</th><th>Qty</th><th class="text-end">Price</th><th class="text-end">Subtotal</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model.Details)
+                {
+                    <tr><td>@d.Book?.Title</td><td>@d.Quantity</td><td class="text-end">@d.UnitPrice.ToString("C")</td><td class="text-end">@d.Subtotal.ToString("C")</td></tr>
+                }
+            </tbody>
+            <tfoot><tr><th colspan="3" class="text-end">Total paid</th><th class="text-end">@pay.Amount.ToString("C")</th></tr></tfoot>
+        </table>
+        <div class="text-center small text-body-secondary mb-3">Pageturn Online Bookstore · Test-mode receipt</div>
+        <div class="d-flex gap-2 justify-content-center no-print">
+            <button class="btn btn-outline-secondary" onclick="window.print()">Print receipt</button>
+            <a class="btn btn-primary" asp-action="MyOrders" asp-route-q="@ViewBag.Email">Back to my orders</a>
+        </div>
+    </div>
+</div>

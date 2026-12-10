@@ -16,4 +16,12 @@ public class Payment
 
     [Required, StringLength(30)]
     public string Method { get; set; } = string.Empty;   // Card, Bank transfer, Mobile wallet
+
+    /// <summary>Receipt / transaction number, e.g. PT-261210-01010-4821.</summary>
+    [StringLength(30)]
+    public string? Reference { get; set; }
+
+    /// <summary>Only the last 4 digits of a card are kept. The full number and the CVV are never stored.</summary>
+    [StringLength(4)]
+    public string? CardLast4 { get; set; }
 }
