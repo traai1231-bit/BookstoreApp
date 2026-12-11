@@ -111,11 +111,17 @@ public class StoreController : Controller
         if (!ModelState.IsValid) return View(vm);
 
         var email = vm.Email.Trim();
+        var phone = vm.Phone.Trim();
         var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Email.ToLower() == email.ToLower());
         if (customer == null)
         {
-            customer = new Customer { Name = vm.Name.Trim(), Email = email };
+            customer = new Customer { Name = vm.Name.Trim(), Email = email, Phone = phone };
             _db.Customers.Add(customer);
+            await _db.SaveChangesAsync();
+        }
+        else if (customer.Phone != phone)
+        {
+            customer.Phone = phone;          // keep the newest phone number
             await _db.SaveChangesAsync();
         }
 

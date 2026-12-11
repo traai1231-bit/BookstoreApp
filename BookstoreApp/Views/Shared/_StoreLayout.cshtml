@@ -15,7 +15,7 @@
     <div class="navbar-nav me-auto">
       <a class="nav-link" asp-controller="Store" asp-action="MyOrders">My orders</a>
     </div>
-    <a class="btn btn-light btn-sm me-2" asp-controller="Store" asp-action="Cart">Cart <span class="badge text-bg-primary">@(ViewBag.CartCount ?? 0)</span></a>
+            <a class="btn btn-light btn-sm me-2" asp-controller="Store" asp-action="Cart">Chack <span class="badge text-bg-primary">@(ViewBag.CartCount ?? 0)</span></a>
     <button id="themeBtn" class="btn btn-outline-light btn-sm" type="button">Dark mode</button>
   </div>
 </nav>
@@ -25,24 +25,14 @@
 </main>
     <footer class="border-top mt-4 py-4 small text-body-secondary">
         <div class="container">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <div class="fw-semibold text-body">About Pageturn</div>
-                    <div>A small online bookstore. Browse books, order online and pay in a few clicks.</div>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <div class="fw-semibold text-body">Contact us</div>
-                    <a href="mailto:BookstoreSR@gmail.com" class="link-secondary me-3">Email</a>
-                    <a href="https://www.facebook.com/BookstoreSR" target="_blank" rel="noopener" class="link-secondary me-3">Facebook</a>
-                    <a href="https://t.me/BookstoreSR" target="_blank" rel="noopener" class="link-secondary">Telegram</a>
-                </div>
+            <div class="text-center">
+                <div class="fw-semibold text-body mb-1">Contact us</div>
+                <a href="mailto:BookstoreSR@gmail.com" class="link-secondary mx-2">Email</a>
+                <a href="https://www.facebook.com/BookstoreSR" target="_blank" rel="noopener" class="link-secondary mx-2">Facebook</a>
+                <a href="https://t.me/BookstoreSR" target="_blank" rel="noopener" class="link-secondary mx-2">Telegram</a>
             </div>
             <div class="mt-3 d-flex justify-content-between">
-                @* <span>© @DateTime.Now.Year Pageturn · Group 5</span> *@
-                @if (Config["SiteMode"] != "Store")
-                {
-                    <a asp-controller="Books" asp-action="Index" class="link-secondary">Staff area</a>
-                }
+                <span>© @DateTime.Now.Year TyTy store</span>
             </div>
         </div>
     </footer>

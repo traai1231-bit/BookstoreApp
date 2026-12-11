@@ -1,9 +1,9 @@
 @model List<CartLine>
-@{ ViewData["Title"] = "Your cart"; }
-<h1 class="h3">Your cart</h1>
+@{ ViewData["Title"] = "Your Order"; }
+<h1 class="h3">Your Order</h1>
 @if (!Model.Any())
 {
-  <div class="alert alert-secondary">Your cart is empty. <a asp-action="Index">Browse books</a></div>
+  <div class="alert alert-secondary">Your order is empty. <a asp-action="Index">Browse books</a></div>
 }
 else
 {

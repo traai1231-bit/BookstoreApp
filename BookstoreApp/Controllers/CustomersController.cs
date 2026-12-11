@@ -15,7 +15,8 @@ public class CustomersController : Controller
     public async Task<IActionResult> Index(string? search)
     {
         var query = _db.Customers.Include(c => c.Orders).AsQueryable();
-        if (!string.IsNullOrWhiteSpace(search)) query = query.Where(c => c.Name.Contains(search) || c.Email.Contains(search));
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(c => c.Name.Contains(search) || c.Email.Contains(search) || (c.Phone != null && c.Phone.Contains(search)));
         ViewBag.Search = search;
         return View(await query.OrderBy(c => c.Name).ToListAsync());
     }
@@ -29,12 +30,13 @@ public class CustomersController : Controller
     public IActionResult Create() => View(new Customer());
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Name,Email")] Customer customer)
+    public async Task<IActionResult> Create([Bind("Name,Email,Phone")] Customer customer)
     {
         await CheckEmail(customer);
         if (!ModelState.IsValid) return View(customer);
         customer.Name = customer.Name.Trim();
         customer.Email = customer.Email.Trim();
+        customer.Phone = string.IsNullOrWhiteSpace(customer.Phone) ? null : customer.Phone.Trim();
         _db.Customers.Add(customer);
         await _db.SaveChangesAsync();
         TempData["Success"] = "Customer added.";
@@ -48,7 +50,7 @@ public class CustomersController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email")] Customer customer)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email,Phone")] Customer customer)
     {
         if (id != customer.Id) return NotFound();
         await CheckEmail(customer);
@@ -57,6 +59,7 @@ public class CustomersController : Controller
         if (existing == null) return NotFound();
         existing.Name = customer.Name.Trim();
         existing.Email = customer.Email.Trim();
+        existing.Phone = string.IsNullOrWhiteSpace(customer.Phone) ? null : customer.Phone.Trim();
         await _db.SaveChangesAsync();
         TempData["Success"] = "Customer saved.";
         return RedirectToAction(nameof(Index));

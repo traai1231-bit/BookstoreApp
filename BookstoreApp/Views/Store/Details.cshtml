@@ -14,7 +14,7 @@
     <form asp-action="Add" method="post" class="d-flex gap-2" style="max-width:260px">
       <input type="hidden" name="bookId" value="@Model.Id" />
       <input type="number" name="quantity" value="1" min="1" class="form-control" disabled="@(Model.Stock == 0)" />
-      <button class="btn btn-primary text-nowrap" disabled="@(Model.Stock == 0)">Add to cart</button>
+      <button class="btn btn-primary text-nowrap" disabled="@(Model.Stock == 0)">Add to order</button>
     </form>
     <a asp-action="Index" class="btn btn-link ps-0 mt-2">Back to store</a>
   </div>

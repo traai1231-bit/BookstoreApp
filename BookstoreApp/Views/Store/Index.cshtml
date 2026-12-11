@@ -31,7 +31,7 @@ else if (Model.Layout == "cards")
           <span class="badge text-bg-@(b.Stock == 0 ? "danger" : b.Stock < 5 ? "warning" : "success")">@(b.Stock == 0 ? "Sold out" : b.Stock < 5 ? "Only " + b.Stock + " left" : "In stock")</span></div>
         <form asp-action="Add" method="post" class="mt-auto pt-2">
           <input type="hidden" name="bookId" value="@b.Id" />
-          <button class="btn btn-primary w-100" disabled="@(b.Stock == 0)">@(b.Stock == 0 ? "Sold out" : "Add to cart")</button>
+          <button class="btn btn-primary w-100" disabled="@(b.Stock == 0)">@(b.Stock == 0 ? "Sold out" : "Add to order")</button>
         </form>
       </div>
     </div></div>
@@ -55,7 +55,7 @@ else
           <form asp-action="Add" method="post" class="d-inline-flex gap-1">
             <input type="hidden" name="bookId" value="@b.Id" />
             <input type="number" name="quantity" value="1" min="1" class="form-control form-control-sm" style="width:70px" disabled="@(b.Stock == 0)" />
-            <button class="btn btn-primary btn-sm" disabled="@(b.Stock == 0)">Add to cart</button>
+            <button class="btn btn-primary btn-sm" disabled="@(b.Stock == 0)">Add to order</button>
           </form>
         </td>
       </tr>

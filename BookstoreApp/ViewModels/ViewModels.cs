@@ -50,6 +50,12 @@ public class CheckoutViewModel
     [EmailAddress(ErrorMessage = "Enter a valid email address.")]
     public string Email { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Enter your phone number.")]
+    [StringLength(20)]
+    [RegularExpression(@"^[0-9+\-\s()]{8,20}$", ErrorMessage = "Enter a valid phone number (8 to 20 digits).")]
+    [Display(Name = "Phone number")]
+    public string Phone { get; set; } = string.Empty;
+
     public List<CartLine> Lines { get; set; } = new();
     public decimal Total => Lines.Sum(l => l.Subtotal);
 }
